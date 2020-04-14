@@ -1,6 +1,6 @@
 Now we can populate VMs from the template we have created in previous step. You can use DNS setting file to find out VM `hostname`s and `ip address`es, you just need to change these two setting after populating vms.
 
-Here's the list:
+Here's the list again:
 ```
 **hostname**  **ip**     **tmp type**
 mst01.okd.lcl 10.1.1.21  basic
