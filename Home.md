@@ -6,6 +6,7 @@ Table of contents:
 - [Populate VMs from ready templates](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Populate-VMs-from-ready-templates)
 - [SSH Keys](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/SSH-Keys)
 - [Inventory file and installation](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Inventory-file-and-installation)
+- [GlusterFS Uninstall and wipe](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/GlusterFS-Uninstall-and-wipe)
 
 I couldn't find a good and complete guide on the web to install a working (production ready) cluster of OpenShift (OKD) 3.11 with all of it's requirements.
 So this is a guide to install a OKD 3.11 with this spec:
