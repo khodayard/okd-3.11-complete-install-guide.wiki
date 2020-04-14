@@ -84,19 +84,15 @@ glr03.okd.lcl.			IN	A	10.1.1.73
     I guess all is clear but `*.apps.okd.lcl` which has to be set as `openshift_master_default_subdomain` to be used in **OKD Router** and has to point to **all infra nodes**.
 - Configure routing:
 
-    You have to configure your server to rout all traffic to internet, so that all of your nodes can access Internet but could not be access from Internet without your permission and control. So you have to allow forwarding through your kernel parameters:
+    You have to configure your server to rout all traffic to internet, so that all of your nodes can access Internet but could not be access from Internet without your permission and control. 
 
-    ##### Kernel Parameter:
-```shell
+    ##### Kernel Parameter and iptables rules
+
+```bash
 [root@dns01 ~]# cat /etc/sysctl.conf | grep -v ^#| grep -v ^$
 net.ipv4.ip_forward = 1
 [root@dns01 ~]# 
-```
-
-    ##### ffgf
-
-```shell
-iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
-iptables -A FORWARD -i eth1 -j ACCEPT
+[root@dns01 ~]#iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+[root@dns01 ~]#iptables -A FORWARD -i eth1 -j ACCEPT
 ```
    I think these two rules would be enough, but you test it yourself ;)
