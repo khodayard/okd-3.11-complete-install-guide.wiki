@@ -10,7 +10,7 @@ Pre and During install info:
   - One in Private with 10.1.1.1
 - NTP enabled during install to sync with Internet
 - Hostname set during install
-- LVM autocinfig
+- LVM autoconfig
 
 ***
 After installation:
