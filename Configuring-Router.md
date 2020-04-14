@@ -101,3 +101,12 @@ net.ipv4.ip_forward = 1
 ```
 
     I think these two rules would be enough, but you test it yourself ;)
+
+- Clone git repo:
+
+```bash
+[root@dns01 ~]# cd ~
+[root@dns01 ~]# git clone https://github.com/openshift/openshift-ansible
+[root@dns01 ~]# cd openshift-ansible
+[root@dns01 ~]# git checkout release-3.11
+```
