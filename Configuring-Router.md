@@ -17,9 +17,16 @@ Login (or SSH) to your server and:
 - Install "X Window System" yum group
 - Install these packages with yum
 
-    ``
-open-vm-tools telnet git httpd-tools wget git net-tools bind-utils yum-utils iptables-services bridge-utils bash-completion kexec-tools sos psacct ansible origin-clients.x86_64 java-1.8.0-openjdk-headless.x86_64 https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm firefox.x86_64 chrony bind tcpdump
-    ``
+```bash
+open-vm-tools telnet git httpd-tools wget git net-tools bind-utils yum-utils iptables-services bridge-utils bash-completion kexec-tools sos psacct origin-clients.x86_64 java-1.8.0-openjdk-headless.x86_64 firefox.x86_64 chrony bind tcpdump
+```
+- Install Ansible from EPEL repo:
+
+```bash
+[root@dns01 ~]# yum -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm
+[root@dns01 ~]# sed -i -e "s/^enabled=1/enabled=0/" /etc/yum.repos.d/epel.repo
+[root@dns01 ~]# yum -y --enablerepo=epel install ansible pyOpenSSL
+```
 - Configure chrony like this:
 
 ```bash
@@ -35,6 +42,7 @@ allow 10.1.1.0/24
 logdir /var/log/chrony
 [root@dns01 ~]#
 ```
+
 All of these setting except `allow` is already set because you have enabled NTP during installation.
 
 - Configure bind like this:
@@ -84,7 +92,8 @@ glr03.okd.lcl.			IN	A	10.1.1.73
 *.apps.okd.lcl			IN	A	10.1.1.73
 [root@dns01 ~]#
 ```
-    I guess all is clear but `*.apps.okd.lcl` which has to be set as `openshift_master_default_subdomain` to be used in **OKD Router** and has to point to **all infra nodes**.
+
+I guess all is clear but `*.apps.okd.lcl` which has to be set as `openshift_master_default_subdomain` to be used in **OKD Router** and has to point to **all infra nodes**.
 - Configure routing:
 
     You have to configure your server to rout all traffic to internet, so that all of your nodes can access Internet but could not be access from Internet without your permission and control. 
@@ -96,14 +105,17 @@ glr03.okd.lcl.			IN	A	10.1.1.73
 net.ipv4.ip_forward = 1
 [root@dns01 ~]# 
 ```
+
+- Configure firewall
     ##### iptables rules:
+
 
 ```bash
 [root@dns01 ~]#iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 [root@dns01 ~]#iptables -A FORWARD -i eth1 -j ACCEPT
 ```
 
-    I think these two rules would be enough, but you test it yourself ;)
+I think these two rules would be enough, but you test it yourself ;)
 
 - Clone git repo:
 
