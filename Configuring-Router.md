@@ -1,5 +1,6 @@
 We will install a Minimal CentOS latest release 64bit with:
 
+
 ***
 Pre and During install info:
 - 16 GiB HDD
@@ -18,7 +19,9 @@ After installation:
 - Install these packages with yum
   - telnet git httpd-tools wget git net-tools bind-utils yum-utils iptables-services bridge-utils bash-completion kexec-tools sos psacct ansible origin-clients.x86_64 java-1.8.0-openjdk-headless.x86_64 https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm firefox.x86_64 chrony bind tcpdump
 - Configure chrony like this:
-> [root@dns01 ~]# cat /etc/chrony.conf | grep -v ^#| grep -v ^$
+
+```bash
+[root@dns01 ~]# cat /etc/chrony.conf | grep -v ^#| grep -v ^$
 server 0.centos.pool.ntp.org iburst
 server 1.centos.pool.ntp.org iburst
 server 2.centos.pool.ntp.org iburst
@@ -28,5 +31,53 @@ makestep 1.0 3
 rtcsync
 allow 10.1.1.0/24
 logdir /var/log/chrony
+[root@dns01 ~]#
+```
+
+- Configure bind like this:
+```bash
+[root@dns01 ~]# cat /etc/named/named.conf.local | grep -v ^#| grep -v ^$
+zone "okd.lcl" {
+    type master;
+    file "/etc/named/zones/db.okd.lcl"; # zone file path
+};
 [root@dns01 ~]# 
-> 
+[root@dns01 ~]# 
+[root@dns01 ~]# cat /etc/named/zones/db.okd.lcl | grep -v ^\;| grep -v ^$
+@       IN      SOA     ns1.okd.lcl. admin.okd.lcl. (
+                              3         ; Serial
+             604800     ; Refresh
+              86400     ; Retry
+            2419200     ; Expire
+             604800 )   ; Negative Cache TTL
+    IN      NS      ns1.okd.lcl.
+ns1.okd.lcl.                    IN      A       10.1.1.1
+mst01.okd.lcl.			IN	A	10.1.1.21
+mst02.okd.lcl.			IN	A	10.1.1.22
+mst03.okd.lcl.			IN	A	10.1.1.23
+nlb.okd.lcl.			IN	A	10.1.1.30
+nlb01.okd.lcl.			IN	A	10.1.1.31
+nlb02.okd.lcl.			IN	A	10.1.1.32
+xlb.okd.lcl.			IN	A	10.1.1.35
+xlb01.okd.lcl.			IN	A	10.1.1.36
+xlb02.okd.lcl.			IN	A	10.1.1.37
+wrk01.okd.lcl.			IN	A	10.1.1.41
+wrk02.okd.lcl.			IN	A	10.1.1.42
+wrk03.okd.lcl.			IN	A	10.1.1.43
+inf01.okd.lcl.			IN	A	10.1.1.51
+inf02.okd.lcl.			IN	A	10.1.1.52
+inf03.okd.lcl.			IN	A	10.1.1.53
+glf01.okd.lcl.			IN	A	10.1.1.61
+glf02.okd.lcl.			IN	A	10.1.1.62
+glf03.okd.lcl.			IN	A	10.1.1.63
+glr01.okd.lcl.			IN	A	10.1.1.71
+glr02.okd.lcl.			IN	A	10.1.1.72
+glr03.okd.lcl.			IN	A	10.1.1.73
+*.apps.okd.lcl			IN	A	10.1.1.51
+*.apps.okd.lcl			IN	A	10.1.1.52
+*.apps.okd.lcl			IN	A	10.1.1.53
+*.apps.okd.lcl			IN	A	10.1.1.71
+*.apps.okd.lcl			IN	A	10.1.1.72
+*.apps.okd.lcl			IN	A	10.1.1.73
+[root@dns01 ~]#
+```
