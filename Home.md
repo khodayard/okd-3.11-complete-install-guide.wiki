@@ -13,8 +13,11 @@ So this is a guide to install a OKD 3.11 with this spec:
    - 3 GlusterFS Registry Storage Nodes ((10.1.1.71, 10.1.1.72, 10.1.1.73)  (hostname: glr##.okd.lcl)
 
 3. Only Edge server has access to internet and all the other servers are routed through this server which is set as dns server, Chrony server and network gateway for all the other servers.
-4. Main domain name for this cluster is okd.lcl and OKD router will work with *.apps.okd.lcl which is set in DNS zone.
-5. I've mainly used OKD documentsation here:
+4. As it may be obvious we have two networks:
+    - One which can access internet (Public) with this IP: 172.17.7.34 and is provided by IaaS provider. We only have 1 IP address in this range which is set on router.
+    - One which is private and in our full control with this IP range: 10.1.1.1/24
+5. Main domain name for this cluster is okd.lcl and OKD router will work with *.apps.okd.lcl which is set in DNS zone.
+6. I've mainly used OKD documentsation here:
 https://docs.okd.io/3.11/welcome/index.html
 and specially here:
 https://docs.okd.io/3.11/install/index.html
