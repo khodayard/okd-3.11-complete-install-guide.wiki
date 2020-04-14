@@ -51,6 +51,13 @@ fi
 ### Secure docker volume setting:
 _***Exclude this step for GlusterFS nodes (all glf## and glr##) or installation will fail***_
 
+Install required package:
+```bash
+[root@tmp ~]# yum install docker-novolume-plugin
+[root@tmp ~]# systemctl enable docker-novolume-plugin
+[root@tmp ~]# systemctl start docker-novolume-plugin
+```
+
 Add `--authorization-plugin=docker-novolume-plugin`
 ```bash
 [root@tmp ~]# cat /etc/sysconfig/docker | grep -v ^# | grep -v ^$
