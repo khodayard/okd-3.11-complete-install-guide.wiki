@@ -5,7 +5,7 @@ We will install a Minimal CentOS latest release 64bit with:
 - 4 GiB RAM
 - 2 vCPU Cores
 - 2 Network cards:
-  - One in Public with 172.17.7.34
+  - One in Public with 33.33.33.33
   - One in Private with 10.1.1.1
 - NTP enabled during install to sync with Internet
 - Hostname set during install
