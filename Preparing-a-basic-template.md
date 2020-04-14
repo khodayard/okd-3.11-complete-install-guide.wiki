@@ -1,7 +1,7 @@
 Main doc: https://docs.okd.io/3.11/install/host_preparation.html
 
 ***
-I'm using VMware vCenter as my IaaS, so we would need a template to provision our VMs with it:
+I'm using VMware vCenter as my IaaS, so we would need a template to populate my VMs with it:
 - 16GiB HDD for OS (/dev/sda)
 - 16Gib HDD for docker storage (/dev/sdb)
 - 4 GiB RAM
