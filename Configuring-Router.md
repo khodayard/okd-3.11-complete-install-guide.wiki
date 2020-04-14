@@ -16,7 +16,10 @@ We will install a Minimal CentOS latest release 64bit with:
 Login (or SSH) to your server and:
 - Install "X Window System" yum group
 - Install these packages with yum
-  - open-vm-tools telnet git httpd-tools wget git net-tools bind-utils yum-utils iptables-services bridge-utils bash-completion kexec-tools sos psacct ansible origin-clients.x86_64 java-1.8.0-openjdk-headless.x86_64 https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm firefox.x86_64 chrony bind tcpdump
+
+    ``
+open-vm-tools telnet git httpd-tools wget git net-tools bind-utils yum-utils iptables-services bridge-utils bash-completion kexec-tools sos psacct ansible origin-clients.x86_64 java-1.8.0-openjdk-headless.x86_64 https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm firefox.x86_64 chrony bind tcpdump
+    ``
 - Configure chrony like this:
 
 ```bash
