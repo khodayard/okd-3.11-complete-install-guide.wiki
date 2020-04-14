@@ -86,14 +86,15 @@ glr03.okd.lcl.			IN	A	10.1.1.73
 
     You have to configure your server to rout all traffic to internet, so that all of your nodes can access Internet but could not be access from Internet without your permission and control. 
 
-    ##### Kernel Parameter and iptables rules
+    ##### Kernel Parameters:
 
 ```bash
 [root@dns01 ~]# cat /etc/sysctl.conf | grep -v ^#| grep -v ^$
 net.ipv4.ip_forward = 1
 [root@dns01 ~]# 
 ```
-    ##### sdgs:
+    ##### iptables rules:
+
 ```bash
 [root@dns01 ~]#iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 [root@dns01 ~]#iptables -A FORWARD -i eth1 -j ACCEPT
