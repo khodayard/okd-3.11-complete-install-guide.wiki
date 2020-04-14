@@ -14,3 +14,8 @@ So this is a guide to install a OKD 3.11 with this spec:
 
 3. Only Edge server has access to internet and all the other servers are routed through this server which is set as dns server, Chrony server and network gateway for all the other servers.
 4. Main domain name for this cluster is okd.lcl and OKD router will work with *.apps.okd.lcl which is set in DNS zone.
+5. I've mainly used OKD documentsation here:
+https://docs.okd.io/3.11/welcome/index.html
+and specially here:
+https://docs.okd.io/3.11/install/index.html
+These docs are very good but there could be some ambiguity for newbies like me in some aspects.
