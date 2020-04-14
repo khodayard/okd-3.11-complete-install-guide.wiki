@@ -92,7 +92,11 @@ glr03.okd.lcl.			IN	A	10.1.1.73
 [root@dns01 ~]# cat /etc/sysctl.conf | grep -v ^#| grep -v ^$
 net.ipv4.ip_forward = 1
 [root@dns01 ~]# 
+```
+    ##### sdgs:
+```bash
 [root@dns01 ~]#iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 [root@dns01 ~]#iptables -A FORWARD -i eth1 -j ACCEPT
 ```
-   I think these two rules would be enough, but you test it yourself ;)
+
+    I think these two rules would be enough, but you test it yourself ;)
