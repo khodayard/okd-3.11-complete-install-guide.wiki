@@ -1,0 +1,1 @@
+You would need a CentOS 7 minimal installation with 
