@@ -7,6 +7,7 @@ I'm using VMware vCenter as my IaaS, so we would need a template to populate my 
 - 8 GiB RAM
 - 4 vCPU
 - One network card with access to the private network (10.1.1.1/24), of course 10.1.1.1 should be set as the gateway.
+- RAM and CPU hot add should be enabled.
 
 and CentOS 7 Latest release minimal installation.
 - LVM autoconfig
