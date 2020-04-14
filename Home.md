@@ -4,6 +4,7 @@ Table of contents:
 - [Preparing a basic template](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Preparing-a-basic-template)
 - [Preparing a basic template for storage nodes](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Preparing-a-basic-template-for-storage-nodes)
 - [Populate VMs from ready templates](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Populate-VMs-from-ready-templates)
+- [SSH Keys](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/SSH-Keys)
 
 I couldn't find a good and complete guide on the web to install a working (production ready) cluster of OpenShift (OKD) 3.11 with all of it's requirements.
 So this is a guide to install a OKD 3.11 with this spec:
