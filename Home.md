@@ -9,7 +9,7 @@ Table of contents:
 - [GlusterFS Uninstall and wipe](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/GlusterFS-Uninstall-and-wipe)
 - [Making LB HA and creating external LB](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Making-LB-HA-and-creating-external-LB)
 
-I couldn't find a good and complete guide on the web to install a working (production ready) cluster of OpenShift (OKD) 3.11 with all of it's requirements.
+I couldn't find a good and complete guide on the web to install a working (production ready) cluster of OpenShift (OKD) 3.11 with all of it's requirements and dynamic storage provisioning.
 So this is a guide to install a OKD 3.11 with this spec:
 
 1. All Nodes with CentOS 7.7.1908 (Core)
