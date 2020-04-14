@@ -28,4 +28,6 @@ Wiping method mentioned in openshift-ansible playbooks (ansible-playbook -i /etc
 [root@dns01 ~]# 
 ```
 
-I had to run both files to make sure that next install will not fail because of "alreadt configured" or "mounted device" or such errors.
+I had to run both files to make sure that next install will not fail because of "alreadt configured" or "mounted device" or such errors. dd of only first 512 bites did not work, and reboot seemed necessary, I didn't dive deep in it, but please share the reason with me if you find out.
+
+More information [https://docs.okd.io/3.11/install_config/persistent_storage/persistent_storage_glusterfs.html#install-gluster-nodes](https://docs.okd.io/3.11/install_config/persistent_storage/persistent_storage_glusterfs.html#install-gluster-nodes).
