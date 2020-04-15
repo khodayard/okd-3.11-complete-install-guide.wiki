@@ -2,6 +2,7 @@
 You won't be able to login in your cluster when installation is complete because we have chosen `htpasswd` authentication method, there's a few more authentication method for `openshift` and default is to allow all methods which will create a user for each login without needing a password at all. So I've set it to `htpasswd`. You can read more about it [here](https://docs.openshift.com/container-platform/3.11/install_config/configuring_authentication.html).
 
 **Important Note**
+
 When you choose `htpasswd` as authentication method it's important to keep in mind that you have 3 nodes and you'll have to sync `htpassd` file on all of these servers manually so that your newly created user will be able to login using your user/pass.
 
 To create your admin user, login to your first master node (`mst01.okd.lcl` in this case) and run these commands.
