@@ -4,7 +4,7 @@ You won't be able to login in your cluster when installation is complete because
 **Important Note**
 When you choose `htpasswd` as authentication method it's important to keep in mind that you have 3 nodes and you'll have to sync `htpassd` file on all of these servers manually so that your newly created user will be able to login using your user/pass.
 
-To create your admin user, login to your first master node (mst01.okd.lcl in this case) and run these commands.
+To create your admin user, login to your first master node (`mst01.okd.lcl` in this case) and run these commands.
 ```
 [root@mst01 ~]# htpasswd -b /etc/origin/master/htpasswd admin PASSWORD
 ```
