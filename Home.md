@@ -8,6 +8,7 @@
 - [Inventory file and installation](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Inventory-file-and-installation)
 - [GlusterFS Uninstall and wipe](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/GlusterFS-Uninstall-and-wipe)
 - [Making LB HA and creating external LB](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Making-LB-HA-and-creating-external-LB)
+- [Add first admin and limited user](https://github.com/khodayard/okd-3.11-complete-install-guide/wiki/Add-first-admin-and-limited-user)
 
 ***
 ### Start here
