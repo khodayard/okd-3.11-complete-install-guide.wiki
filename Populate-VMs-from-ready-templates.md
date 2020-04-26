@@ -1,11 +1,11 @@
-Now we can populate VMs from the template we have created in previous step. You can use DNS setting file to find out VM `hostname`s and `ip address`es, you just need to change these two setting after populating vms. And also upgrade masters RAM to at least 16 GiB.
+Now we can populate VMs from the template we have created in previous step. You can use DNS setting file to find out VM `hostname`s and `ip address`es, you just need to change these two setting after populating vms.
 
 Here's the list again:
 ```
 **hostname**  **ip**     **tmp type**
-mst01.okd.lcl 10.1.1.21  basic (16 GiB RAM)
-mst02.okd.lcl 10.1.1.22  basic (16 GiB RAM)
-mst03.okd.lcl 10.1.1.23  basic (16 GiB RAM)
+mst01.okd.lcl 10.1.1.21  basic 
+mst02.okd.lcl 10.1.1.22  basic 
+mst03.okd.lcl 10.1.1.23  basic 
 wrk01.okd.lcl 10.1.1.41  basic
 wrk02.okd.lcl 10.1.1.42  basic
 wrk03.okd.lcl 10.1.1.43  basic
