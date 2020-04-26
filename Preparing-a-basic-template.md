@@ -4,7 +4,7 @@ Main doc: https://docs.okd.io/3.11/install/host_preparation.html
 I'm using VMware vCenter as my IaaS, so we would need a template to populate my VMs with it:
 - 16GiB HDD for OS (/dev/sda)
 - 16Gib HDD for docker storage (/dev/sdb)
-- 8 GiB RAM
+- 16 GiB RAM
 - 4 vCPU
 - One network card with access to the private network (10.1.1.1/24), of course 10.1.1.1 should be set as the gateway.
 - RAM and CPU hot add should be enabled.
