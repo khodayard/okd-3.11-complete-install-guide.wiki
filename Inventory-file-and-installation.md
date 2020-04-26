@@ -42,6 +42,7 @@ openshift_logging_curator_nodeselector={"node-role.kubernetes.io/infra": "true"}
 openshift_logging_es_nodeselector={"node-role.kubernetes.io/infra": "true"}
 openshift_logging_es_pvc_size=5Gi
 openshift_logging_es_pvc_storage_class_name="glusterfs-storage"
+openshift_logging_elasticsearch_memory_limit=2Gi
 
 # metrics
 openshift_metrics_install_metrics=true
