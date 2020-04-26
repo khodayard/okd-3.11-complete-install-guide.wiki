@@ -25,6 +25,8 @@ deployment_type=origin
 openshift_release=v3.11
 openshift_web_console_install=true
 
+openshift_cockpit_deployer_image='docker.io/timbordemann/cockpit-kubernetes:latest'
+
 openshift_master_default_subdomain=apps.okd.lcl
 
 openshift_master_dynamic_provisioning_enabled=true
