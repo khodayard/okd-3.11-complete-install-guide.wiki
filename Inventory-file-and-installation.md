@@ -27,7 +27,7 @@ openshift_web_console_install=true
 
 openshift_cockpit_deployer_image='docker.io/timbordemann/cockpit-kubernetes:latest'
 
-openshift_master_default_subdomain=apps.paas.com
+openshift_master_default_subdomain=apps.okd.lcl
 
 openshift_master_dynamic_provisioning_enabled=true
 
@@ -86,7 +86,7 @@ openshift_master_identity_providers=[{'name': 'htpasswd_auth', 'login': 'true', 
 # Native HA with an Internal & External LB VIPs
 openshift_master_cluster_method=native
 openshift_master_cluster_hostname=nlb.okd.lcl
-openshift_master_cluster_public_hostname=console.paas.com
+openshift_master_cluster_public_hostname=xlb.okd.lcl
 
 # host group for masters
 [masters]
