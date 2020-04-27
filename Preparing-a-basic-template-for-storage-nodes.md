@@ -2,4 +2,4 @@ You can use this doc [here](https://github.com/khodayard/okd-3.11-complete-insta
 > Secure docker storage
 
 And add another HDD:
-- 32 GiB HDD for GlusterFS storage (/dev/sdc)
+- 200 GiB HDD for GlusterFS storage (/dev/sdc)
