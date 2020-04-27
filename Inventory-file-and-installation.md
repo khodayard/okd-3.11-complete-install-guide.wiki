@@ -27,12 +27,13 @@ openshift_web_console_install=true
 
 openshift_cockpit_deployer_image='docker.io/timbordemann/cockpit-kubernetes:latest'
 
-openshift_master_default_subdomain=apps.okd.lcl
+openshift_master_default_subdomain=apps.paas.com
 
 openshift_master_dynamic_provisioning_enabled=true
 
 openshift_router_selector='node-role.kubernetes.io/infra=true'
 openshift_registry_selector='node-role.kubernetes.io/infra=true'
+openshift_logging_elasticsearch_memory_limit=8Gi
 
 # logging
 openshift_logging_install_logging=true
@@ -40,9 +41,9 @@ openshift_logging_es_pvc_dynamic=true
 openshift_logging_kibana_nodeselector={"node-role.kubernetes.io/infra": "true"}
 openshift_logging_curator_nodeselector={"node-role.kubernetes.io/infra": "true"}
 openshift_logging_es_nodeselector={"node-role.kubernetes.io/infra": "true"}
-openshift_logging_es_pvc_size=5Gi
-openshift_logging_es_pvc_storage_class_name="glusterfs-storage"
-openshift_logging_elasticsearch_memory_limit=2Gi
+openshift_logging_es_pvc_size=25Gi
+openshift_logging_es_pvc_storage_class_name="glusterfs-registry"
+
 
 # metrics
 openshift_metrics_install_metrics=true
@@ -50,14 +51,16 @@ openshift_metrics_storage_kind=dynamic
 openshift_metrics_hawkular_nodeselector={"node-role.kubernetes.io/infra": "true"}
 openshift_metrics_cassandra_nodeselector={"node-role.kubernetes.io/infra": "true"}
 openshift_metrics_heapster_nodeselector={"node-role.kubernetes.io/infra": "true"}
-openshift_metrics_storage_volume_size=5Gi
-openshift_metrics_cassandra_pvc_storage_class_name="glusterfs-storage"
+openshift_metrics_storage_volume_size=25Gi
+openshift_metrics_cassandra_pvc_storage_class_name="glusterfs-registry"
+
 
 # glusterfs
 openshift_storage_glusterfs_timeout=900
 openshift_storage_glusterfs_namespace=glusterfs
 openshift_storage_glusterfs_storageclass=true
 openshift_storage_glusterfs_storageclass_default=true
+
 
 # glusterfs_registry
 openshift_storage_glusterfs_registry_namespace=glusterfs-registry
@@ -66,11 +69,12 @@ openshift_storage_glusterfs_registry_storageclass_default=false
 
 # glusterfs_registry_storage
 openshift_hosted_registry_storage_kind=glusterfs
-openshift_hosted_registry_storage_volume_size=5Gi
+openshift_hosted_registry_storage_volume_size=25Gi
 openshift_hosted_registry_selector="node-role.kubernetes.io/infra=true"
 
-openshift_storage_glusterfs_heketi_admin_key='abarheketi'
-openshift_storage_glusterfs_heketi_user_key='Abramad@123Remis'
+
+openshift_storage_glusterfs_heketi_admin_key='heketi'
+openshift_storage_glusterfs_heketi_user_key='PASSWORD'
 
 openshift_storage_glusterfs_image='gluster/gluster-centos:latest'
 openshift_storage_glusterfs_heketi_image='heketi/heketi:latest'
@@ -82,8 +86,7 @@ openshift_master_identity_providers=[{'name': 'htpasswd_auth', 'login': 'true', 
 # Native HA with an Internal & External LB VIPs
 openshift_master_cluster_method=native
 openshift_master_cluster_hostname=nlb.okd.lcl
-openshift_master_cluster_public_hostname=xlb.okd.lcl
-#openshift_master_cluster_public_hostname=nlb.okd.lcl
+openshift_master_cluster_public_hostname=console.paas.com
 
 # host group for masters
 [masters]
@@ -121,8 +124,7 @@ nlb.okd.lcl
 #nlb02.okd.lcl
 #xlb01.okd.lcl
 #xlb02.okd.lcl
-[root@dns01 ~]# 
-
+[root@dns01 ~]#
 ```
 
 ### Installation:
