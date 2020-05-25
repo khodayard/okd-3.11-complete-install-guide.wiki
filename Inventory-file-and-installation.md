@@ -131,6 +131,7 @@ nlb.okd.lcl
 
 ```
 [root@dns01 ~]# cd /root/openshift-ansible/
+[root@dns01 openshift-ansible]# ansible-playbook playbooks/prerequisites.yml
 [root@dns01 openshift-ansible]# ansible-playbook playbooks/deploy_cluster.yml 
 ```
 
